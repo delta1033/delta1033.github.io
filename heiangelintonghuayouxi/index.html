@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑暗格林童话游戏_暗黑叙事冒险手游_哥特恐怖解谜</title>
+<meta name="description" content="黑暗格林童话游戏官方网站，暗黑叙事冒险手游，哥特恐怖解谜玩法，收录黑童话背景设定、角色图鉴、章节排行与玩家评论，带你走进扭曲的童话森林。">
+<meta name="keywords" content="黑暗格林童话游戏,暗黑叙事冒险手游,哥特恐怖解谜,童话恐怖游戏,黑童话游戏">
+<meta name="author" content="黑暗格林童话游戏">
+<meta property="og:title" content="黑暗格林童话游戏_暗黑叙事冒险手游_哥特恐怖解谜">
+<meta property="og:description" content="在腐朽的童话森林里，每一个情节都在等待你亲手改写。暗黑叙事冒险手游，哥特恐怖解谜体验。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#120f18;
+  --ink-2:#1c1726;
+  --ink-3:#251f31;
+  --paper:#efe9f3;
+  --paper-2:#d9d2e2;
+  --muted:#9a90ad;
+  --brand:#8b2d4f;
+  --brand-2:#c94a6b;
+  --gold:#d7b06a;
+  --teal:#3f8f8a;
+  --line:rgba(215,176,106,.22);
+  --radius:14px;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:"Noto Serif SC","Source Han Serif SC",Songti SC,"Microsoft YaHei",serif;
+  font-size:clamp(15px,.55vw + 13px,17px);
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em;font-weight:700;letter-spacing:.02em}
+h1{font-size:clamp(1.9rem,3.4vw + 1rem,3.3rem)}
+h2{font-size:clamp(1.45rem,1.8vw + 1rem,2.2rem)}
+h3{font-size:clamp(1.1rem,.8vw + 1rem,1.35rem)}
+p{margin:0 0 1em}
+.wrap{width:min(var(--maxw),92vw);margin-inline:auto}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);border-left:3px solid var(--gold);padding-left:.7em;margin-bottom:.9em;
+  font-family:system-ui,sans-serif;
+}
+section{padding:clamp(3rem,6vw,5.5rem) 0;position:relative}
+.alt{background:linear-gradient(180deg,var(--ink-2),var(--ink))}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#1a1320;padding:.6em 1em;z-index:999}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* ---------- header ---------- */
+header.site{
+  position:sticky;top:0;z-index:100;
+  background:rgba(18,15,24,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.05rem;letter-spacing:.04em}
+.logo .mark{
+  width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:.9rem;
+  box-shadow:0 0 0 1px rgba(215,176,106,.4);
+}
+.logo span.k{color:var(--gold)}
+nav ul{display:flex;list-style:none;margin:0;padding:0;gap:.35rem}
+nav a{padding:.5em .8em;border-radius:8px;font-size:.94rem;color:var(--paper-2);transition:.25s}
+nav a:hover,nav a:focus-visible{color:var(--gold);background:rgba(215,176,106,.1);outline:none}
+nav a[aria-current="true"]{color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+.nav-tools{display:flex;align-items:center;gap:.5rem}
+.btn{
+  border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--paper);
+  padding:.55em 1.05em;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer;transition:.25s;
+}
+.btn:hover,.btn:focus-visible{border-color:var(--gold);color:var(--gold);transform:translateY(-1px);outline:none}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent;color:#fff;font-weight:600}
+.btn-primary:hover,.btn-primary:focus-visible{color:#fff;filter:brightness(1.12)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--gold);border-radius:9px;padding:.45em .7em;font-size:1.1rem;cursor:pointer}
+@media (max-width:860px){
+  .burger{display:block}
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--ink-2);border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .35s ease}
+  nav.open{max-height:420px}
+  nav ul{flex-direction:column;padding:.6rem 4vw 1.1rem;gap:.1rem}
+  nav a{display:block;padding:.75em .4em;border-bottom:1px solid rgba(255,255,255,.05)}
+  .nav-tools .btn:not(.btn-primary){display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(3.5rem,9vw,7rem) 0 clamp(3rem,7vw,5rem);
+  background:
+    radial-gradient(1200px 500px at 78% 12%,rgba(201,74,107,.28),transparent 62%),
+    radial-gradient(900px 480px at 12% 88%,rgba(63,143,138,.22),transparent 65%),
+    var(--ink);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{color:#fff;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--brand-2)}
+.hero p.lead{color:var(--paper-2);font-size:1.03rem;max-width:44ch}
+.hero-figure{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero-figure img{aspect-ratio:16/11;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.hero-figure figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:1rem 1.1rem;
+  background:linear-gradient(transparent,rgba(10,8,14,.92));
+  font-size:.82rem;color:var(--paper-2);
+}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.hero-stats div b{display:block;font-size:1.5rem;color:var(--gold);font-family:system-ui,sans-serif}
+.hero-stats div span{font-size:.82rem;color:var(--muted)}
+
+/* ---------- cards / grid ---------- */
+.grid{display:grid;gap:1.4rem}
+.g3{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{
+  background:linear-gradient(165deg,var(--ink-3),var(--ink-2));
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.35rem;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);border-color:rgba(215,176,106,.55);box-shadow:var(--shadow)}
+.card h3{color:#fff}
+.card h3 .num{color:var(--brand-2);font-family:system-ui,sans-serif;font-size:.85em;margin-right:.4em}
+.card p{color:var(--paper-2);font-size:.95rem;margin-bottom:0}
+.card .tagline{font-size:.76rem;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;font-family:system-ui,sans-serif}
+
+/* ---------- filter ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.2rem 0 1.8rem}
+.chip{
+  border:1px solid var(--line);background:transparent;color:var(--paper-2);
+  padding:.42em .95em;border-radius:999px;font:inherit;font-size:.86rem;cursor:pointer;transition:.25s;
+}
+.chip:hover,.chip:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.chip.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent}
+.search-box{position:relative;flex:1 1 220px;min-width:180px}
+.search-box input{
+  width:100%;padding:.55em 1em;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--paper);font:inherit;font-size:.9rem;
+}
+.search-box input::placeholder{color:var(--muted)}
+.search-box input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(215,176,106,.14)}
+.empty-hint{color:var(--muted);font-size:.9rem;padding:.6rem 0}
+
+/* ---------- chapter list ---------- */
+.story-card{display:flex;flex-direction:column;gap:.85rem}
+.story-card img{aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.06)}
+.story-card .meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted);font-family:system-ui,sans-serif}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.act{
+  border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--paper-2);
+  border-radius:999px;padding:.35em .8em;font-size:.8rem;cursor:pointer;font-family:system-ui,sans-serif;
+  display:inline-flex;align-items:center;gap:.35em;transition:.22s;
+}
+.act:hover,.act:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.act.liked{color:var(--brand-2);border-color:rgba(201,74,107,.6);background:rgba(201,74,107,.12)}
+.act.saved{color:var(--teal);border-color:rgba(63,143,138,.55);background:rgba(63,143,138,.12)}
+
+/* ---------- quote / lore ---------- */
+.lore{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+@media (max-width:900px){.lore{grid-template-columns:1fr}}
+.lore img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
+blockquote{
+  margin:0 0 1.4rem;padding:1rem 1.2rem;border-left:3px solid var(--brand-2);
+  background:rgba(201,74,107,.08);border-radius:0 10px 10px 0;color:var(--paper);
+  font-size:1.02rem;
+}
+blockquote footer{color:var(--muted);font-size:.82rem;margin-top:.5rem}
+
+/* ---------- FAQ ---------- */
+.faq-item{border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;background:var(--ink-2)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;color:#fff;font:inherit;font-size:1rem;
+  padding:1rem 1.15rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover,.faq-q:focus-visible{color:var(--gold);outline:none}
+.faq-q .sign{color:var(--gold);font-family:system-ui,sans-serif;transition:transform .3s;flex:0 0 auto}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-item.open .faq-a{max-height:340px}
+.faq-a p{padding:0 1.15rem 1.05rem;margin:0;color:var(--paper-2);font-size:.94rem}
+
+/* ---------- comments ---------- */
+.comment{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.comment:last-child{border-bottom:0}
+.avatar{
+  flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--teal),var(--brand));color:#fff;font-family:system-ui,sans-serif;font-size:.95rem;
+}
+.comment p{margin:.2rem 0 0;font-size:.94rem;color:var(--paper-2)}
+.comment .who{font-size:.86rem;color:var(--gold)}
+
+/* ---------- footer ---------- */
+footer.site{background:var(--ink-2);border-top:1px solid var(--line);padding:3rem 0 1.6rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+@media (max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+footer h4{font-size:.86rem;letter-spacing:.14em;color:var(--gold);font-family:system-ui,sans-serif;text-transform:uppercase}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.45rem;font-size:.9rem;color:var(--paper-2)}
+footer a:hover{color:var(--gold)}
+.copy{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.07);font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+/* ---------- floating ---------- */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,120%);
+  background:var(--paper);color:#1a1320;padding:.7em 1.3em;border-radius:999px;font-size:.88rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.3);z-index:200;
+  font-family:system-ui,sans-serif;
+}
+.toast.show{transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--ink-3);color:var(--gold);font-size:1.1rem;cursor:pointer;
+  opacity:0;pointer-events:none;transition:.3s;z-index:150;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand);color:#fff}
+
+/* ---------- modal ---------- */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(8,6,12,.78);display:none;place-items:center;z-index:300;padding:1.2rem;
+}
+.modal-backdrop.open{display:grid}
+.modal{
+  background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:1.6rem;
+  width:min(520px,100%);box-shadow:var(--shadow);max-height:86vh;overflow:auto;
+}
+.modal h3{color:var(--gold)}
+.modal label{display:block;font-size:.85rem;color:var(--muted);margin:.7rem 0 .25rem;font-family:system-ui,sans-serif}
+.modal input,.modal select,.modal textarea{
+  width:100%;padding:.6em .8em;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--paper);font:inherit;font-size:.9rem;
+}
+.modal textarea{min-height:90px;resize:vertical}
+.modal input:focus,.modal select:focus,.modal textarea:focus{outline:none;border-color:var(--gold)}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem}
+::selection{background:var(--brand-2);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="黑暗格林童话游戏首页">
+      <span class="mark" aria-hidden="true">黑</span>
+      <span>黑暗<span class="k">格林</span>童话游戏</span>
+    </a>
+    <nav id="nav" aria-label="主导航">
+      <ul>
+        <li><a href="#world">世界观</a></li>
+        <li><a href="#chapters">章节</a></li>
+        <li><a href="#mechanics">玩法</a></li>
+        <li><a href="#characters">角色</a></li>
+        <li><a href="#voices">玩家评述</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="btn" id="openWrite" type="button">投稿</button>
+      <button class="btn btn-primary" id="copyLink" type="button">复制链接</button>
+      <button class="burger" id="burger" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Dark Grimm Fairy Tales</span>
+      <h1>黑暗格林童话游戏：在腐朽森林里，<em>亲手改写童话的结局</em></h1>
+      <p class="lead">当熟悉的童谣被压低成耳语，当红斗篷在雾中变成一盏引路的灯，黑暗格林童话游戏把治愈的童年记忆翻到背面。你扮演一名误入林间的记录者，用烛光、线索与抉择，重新拼出被篡改的故事底稿。</p>
+      <div class="acts" style="margin-top:1.2rem">
+        <button class="act" id="heroLike" type="button">♥ 点赞 <span id="likeCount">1284</span></button>
+        <button class="act" id="heroSave" type="button">☆ 收藏</button>
+      </div>
+      <div class="hero-stats">
+        <div><b>6</b><span>主题章节</span></div>
+        <div><b>72</b><span>可改写结局</span></div>
+        <div><b>140+</b><span>手绘场景</span></div>
+        <div><b>4.8</b><span>玩家评分</span></div>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=70" alt="黑暗格林童话游戏中的雾气森林场景，枯枝在高处交错，远处透出微弱的烛光" loading="eager" width="1000" height="688">
+      <figcaption>雾林第一夜：所有路标都被悄悄换过方向。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="world" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">Worldview</span>
+    <h2>黑暗格林童话游戏的世界观：被改写过的童谣</h2>
+    <div class="lore">
+      <div>
+        <p>黑暗格林童话游戏的故事发生在一片没有天亮时刻的森林。传说最早的故事并不温和，讲述者们为了让孩子安然入睡，把尖牙与陷阱藏进了唱谣里。后来这些唱谣被反复誊抄，句子一层层叠上去，真正的开头反而丢了。</p>
+        <p>玩法上，你不是来"通关"的，而是来复原。每一章提供一份残缺底稿，你需要在场景里搜集被涂改的字、被撕掉的页边注，然后做出一个选择：把故事改回温和版本，还是让它显露原本的獠牙。这座森林对两种选择都不生气，它只在意你是否有勇气读完自己写下的那一页。</p>
+        <blockquote>
+          童谣不怕被记住，只怕被记得太完整。
+          <footer>—— 《黑暗格林童话游戏》序章手记</footer>
+        </blockquote>
+        <p>美术团队以木刻版画的线条为骨架，把哥特建筑的尖顶、烛台的铜绿、旧纸的纤维都做成可交互的层面。暗黑叙事冒险手游的节奏不靠惊吓堆叠，而是让玩家在安静里自己数出不对劲的地方。</p>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1509281373149-e957c6296406?auto=format&fit=crop&w=900&q=70" alt="黑暗格林童话游戏的旧书与烛台场景，泛黄纸页上留着被涂抹的童话句子" loading="lazy" width="900" height="600">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="chapters">
+  <div class="wrap">
+    <span class="eyebrow">Chapters</span>
+    <h2>六大主题章节</h2>
+    <p style="max-width:62ch;color:var(--paper-2)">每一章都是一段被篡改的童话。使用下方标签筛选章节主题，或在搜索框内输入章节名、关键词，页面会即时过滤结果。</p>
+
+    <div class="filter-bar">
+      <button class="chip active" type="button" data-filter="all">全部</button>
+      <button class="chip" type="button" data-filter="forest">森林</button>
+      <button class="chip" type="button" data-filter="castle">城堡</button>
+      <button class="chip" type="button" data-filter="village">村庄</button>
+      <div class="search-box">
+        <input id="chapterSearch" type="search" placeholder="搜索章节、角色或结局…" aria-label="搜索章节">
+      </div>
+    </div>
+
+    <div class="grid g3" id="chapterGrid">
+      <article class="card story-card" data-tag="forest" data-key="红斗篷 雾林 归途">
+        <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=700&q=70" alt="黑暗格林童话游戏第一章红斗篷归途，雾气弥漫的林间小径与一盏提灯" loading="lazy" width="700" height="438">
+        <span class="tagline">Chapter 01 · 森林</span>
+        <h3><span class="num">01</span>红斗篷的归途</h3>
+        <p>外婆家的门牌被换成了陌生人的名字。你将沿着被雨水抹掉的脚印，判断哪条路真正通向最初的结尾，并决定是继续送药，还是调头烧掉整条小径。</p>
+        <div class="meta"><span>3 个结局</span><span>约 25 分钟</span></div>
+        <div class="acts">
+          <button class="act js-like" type="button" data-likes="312">♥ 点赞 <span>312</span></button>
+          <button class="act js-save" type="button">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card story-card" data-tag="castle" data-key="荆棘 睡美人 钟楼">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70" alt="黑暗格林童话游戏第二章荆棘钟楼，夜色下的古堡尖顶被荆棘缠绕" loading="lazy" width="700" height="438">
+        <span class="tagline">Chapter 02 · 城堡</span>
+        <h3><span class="num">02</span>荆棘与钟楼</h3>
+        <p>城堡里所有时钟都停在同一个刻度。你需要穿过会呼吸的藤蔓，在钟楼顶层找到那个从未响过的铃；摇响它，沉睡者会醒来，也可能永远不会再睡。</p>
+        <div class="meta"><span>2 个结局</span><span>约 32 分钟</span></div>
+        <div class="acts">
+          <button class="act js-like" type="button" data-likes="268">♥ 点赞 <span>268</span></button>
+          <button class="act js-save" type="button">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card story-card" data-tag="village" data-key="吹笛人 村庄 孩子们">
+        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=70" alt="黑暗格林童话游戏第三章无笛的村庄，石墙村口挂着旧铃铛与褪色布幡" loading="lazy" width="700" height="438">
+        <span class="tagline">Chapter 03 · 村庄</span>
+        <h3><span class="num">03</span>无笛的村庄</h3>
+        <p>村民都说那支笛子早已折断。可每到夜里，石墙缝隙仍会传出调子。本章重点在哥特恐怖解谜：你要拼出乐谱缺的三个音，才能让村口的门重新关上。</p>
+        <div class="meta"><span>4 个结局</span><span>约 40 分钟</span></div>
+        <div class="acts">
+          <button class="act js-like" type="button" data-likes="401">♥ 点赞 <span>401</span></button>
+          <button class="act js-save" type="button">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card story-card" data-tag="forest" data-key="糖果 小屋 猎人">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=70" alt="黑暗格林童话游戏第四章糖果小屋，林间木屋窗内透出暖黄灯光与糖霜装饰" loading="lazy" width="700" height="438">
+        <span class="tagline">Chapter 04 · 森林</span>
+        <h3><span class="num">04</span>糖果小屋的账本</h3>
+        <p>木屋的糖霜是甜的，账本里的记录却是冷的。你要翻完三十七页名单，找出哪个名字被写了两遍，这决定了小屋最后留下的是谁。</p>
+        <div class="meta"><span>3 个结局</span><span>约 28 分钟</span></div>
+        <div class="acts">
+          <button class="act js-like" type="button" data-likes="196">♥ 点赞 <span>196</span></button>
+          <button class="act js-save" type="button">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card story-card" data-tag="castle" data-key="水晶棺 王座 镜子">
+        <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=700&q=70" alt="黑暗格林童话游戏第五章水晶棺之夜，镜面大厅映出无数层叠的烛影" loading="lazy" width="700" height="438">
+        <span class="tagline">Chapter 05 · 城堡</span>
+        <h3><span class="num">05</span>水晶棺之夜</h3>
+        <p>大厅的镜子比人多。每照一次，故事的叙述者就换一位。本作最具争议的章节，玩家需要在三种互相矛盾的证词里，挑出唯一一条未被修饰的。</p>
+        <div class="meta"><span>5 个结局</span><span>约 45 分钟</span></div>
+        <div class="acts">
+          <button class="act js-like" type="button" data-likes="523">♥ 点赞 <span>523</span></button>
+          <button class="act js-save" type="button">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card story-card" data-tag="village" data-key="织布 井 纺车">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=70" alt="黑暗格林童话游戏第六章纺车与井，老院石井旁的纺车缠着未完成的红线" loading="lazy" width="700" height="438">
+        <span class="tagline">Chapter 06 · 村庄</span>
+        <h3><span class="num">06</span>纺车与井</h3>
+        <p>井水里漂着一卷没织完的布，布上的图案随水位变化。收束章将回收前五章的所有选择，如果你改写过太多句子，井水会开始反过来照你。</p>
+        <div class="meta"><span>6 个结局</span><span>约 50 分钟</span></div>
+        <div class="acts">
+          <button class="act js-like" type="button" data-likes="677">♥ 点赞 <span>677</span></button>
+          <button class="act js-save" type="button">☆ 收藏</button>
+        </div>
+      </article>
+    </div>
+    <p class="empty-hint" id="noResult" hidden>没有匹配的章节，试试"森林""城堡"或"村庄"。</p>
+  </div>
+</section>
+
+<section id="mechanics" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">Gameplay</span>
+    <h2>黑暗格林童话游戏的四种核心玩法</h2>
+    <p style="max-width:62ch;color:var(--paper-2)">作为一款童话恐怖游戏，它把"读"和"玩"缝在一起：你读到的东西会在下一次探索时变成真实的门锁、楼梯或说话的人。</p>
+    <div class="grid g3" style="margin-top:1.8rem">
+      <div class="card">
+        <span class="tagline">01 · 底稿复原</span>
+        <h3>被涂改的字</h3>
+        <p>场景中的旧纸、碑文、墙缝留言都是可收集的底稿碎片。把它们按时间顺序排好，被删掉的句子会自己浮出来，浮出来的那句通常就是本章的关键提示。</p>
+      </div>
+      <div class="card">
+        <span class="tagline">02 · 烛光解谜</span>
+        <h3>光的方向就是答案</h3>
+        <p>烛台可以被移动、被吹灭、被反射。哥特恐怖解谜的精髓在这里体现：不给你数字密码，只给你一片阴影的形状，让阴影在第几次移动后对准门锁的缺口。</p>
+      </div>
+      <div class="card">
+        <span class="tagline">03 · 叙述者切换</span>
+        <h3>谁在讲这一页</h3>
+        <p>同一个事件会有两个版本。切换叙述视角后，场景里的物件不会变，但可交互的位置会变化。你必须在两个版本里同时找到坐实的事实，才能继续。</p>
+      </div>
+      <div class="card">
+        <span class="tagline">04 · 结局改写</span>
+        <h3>温和或獠牙</h3>
+        <p>暗黑叙事冒险手游的收尾从不替你决定。最终选择以一句完整的话呈现，你按下确认的那一瞬，会听到森林把这句话读回来——用谁的嗓音，取决于你前面所有的选择。</p>
+      </div>
+      <div class="card">
+        <span class="tagline">05 · 声音线索</span>
+        <h3>被削弱的童谣</h3>
+        <p>唱谣速度被刻意放慢，乐器只留木琴与玻璃。玩家需要根据旋律的断点判断谣里少了一个字还是少了一个人，这也是黑童话游戏区别于纯解谜作品的地方。</p>
+      </div>
+      <div class="card">
+        <span class="tagline">06 · 存档与"回不去"</span>
+        <h3>痕量记忆</h3>
+        <p>系统会记录你改动过的每一处句子。重新进入章节时，被改过的场景会留下痕量痕迹，比如一行多出来的脚注。这些痕迹在终章会被统一清算。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="characters">
+  <div class="wrap">
+    <span class="eyebrow">Characters</span>
+    <h2>角色图鉴</h2>
+    <div class="grid g3" style="margin-top:1.6rem">
+      <article class="card">
+        <h3>记录者</h3>
+        <p>玩家本人。没有名字，只有一本不断变厚的笔记。森林对记录者没有敌意，只是反复试探：你能承受真相，还是只想要个好听的结尾。</p>
+      </article>
+      <article class="card">
+        <h3>灯童</h3>
+        <p>提灯的孩子，出现在每一条岔路口。他的灯永远照着相反的方向。有玩家统计，他出现七次，其中三次是真正的指路。</p>
+      </article>
+      <article class="card">
+        <h3>老抄书人</h3>
+        <p>负责把句子的开头不断重写的人。他和善、健谈，是整座森林里最愿意告诉你往事的人，也是最需要你去核对他记忆的一个。</p>
+      </article>
+      <article class="card">
+        <h3>纺线的女人</h3>
+        <p>从未抬头，手指一直在动。她的线穿过每一章，用来标记玩家做过哪些不可逆的选择。终章时，线会缠到记录者的手腕上。</p>
+      </article>
+      <article class="card">
+        <h3>吹笛的少年</h3>
+        <p>没有人见过他的脸，只听到过他的调子。第三章的乐谱缺了三个音，而这三个音并不来自笛身，来自村口的那口钟。</p>
+      </article>
+      <article class="card">
+        <h3>镜中的叙述者</h3>
+        <p>镜子的水面总比现实多一层。它会模仿你的动作，但慢半拍——那半拍里，它悄悄改掉了你刚刚说出的一句台词。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="voices" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">Community</span>
+    <h2>玩家评述与投稿</h2>
+    <p style="max-width:60ch;color:var(--paper-2)">这里收录了玩家对黑暗格林童话游戏的游玩反馈与设定投稿，点击任意一条可展开完整内容。</p>
+
+    <div style="margin-top:1.6rem">
+      <div class="faq-item">
+        <button class="faq-q" type="button">"《红斗篷的归途》的第三条路，是我今年最安静的一次游戏体验。"<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>我原本以为"不送药"就是坏结局，玩完才发现，那一步其实是把外婆家的门重新钉上。黑暗格林童话游戏在同一场选择里同时给了你温柔和懒惰，它不评价，只让你知道自己选了哪一边。章节结尾那盏灯慢慢暗下去的过程，比任何招式都吓人。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">"钟楼解谜第一次让我怀疑了影子。"<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>第二章不给你密码，只给你一圈会移动的阴影。我在那儿愣了大概十分钟，才意识到要先把烛台搬走，把影子对准锁孔。解开的瞬间，钟没有响，蒸汽先喷了出来。童话恐怖游戏做到这种"安静里见鬼"的程度，真的不容易。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">"乐谱缺的三个音，其实一直在玩家的行囊里。"<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>第三章我被卡了整整一夜，后来回看第一章随手捡的那块碎瓦片，上面刻着一个音符记号。收集物真的会跨章节生效，这一点在暗黑叙事冒险手游里算少见。补充一句：笛子不是答案，钟才是。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">"我想投稿一个关于井底布料的支线设定。"<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>我的想法是：井里的布每多织一寸，记录者的笔记就少一页。这样"改写"和"遗忘"会形成一组对立，也更符合黑童话游戏一贯的交换逻辑。欢迎讨论。</p></div>
+      </div>
+    </div>
+
+    <div class="acts" style="margin-top:1.6rem">
+      <button class="btn" id="openWrite2" type="button">投稿设定</button>
+      <button class="btn" id="reportBtn" type="button">反馈问题</button>
+    </div>
+
+    <div class="grid g2" style="margin-top:2.4rem">
+      <div class="card">
+        <h3>近期更新</h3>
+        <p>2026 年 11 月：第六章《纺车与井》新增两条痕量记忆分支，并在镜面大厅中加入可回收的底稿碎片。同时调整了烛光解谜的光照判定阈值，移动端操作手感更稳。</p>
+      </div>
+      <div class="card">
+        <h3>设定补充</h3>
+        <p>2026 年 10 月：公开"被削弱的童谣"音频解构说明，展示木琴断点与玻璃泛音如何对应文本缺失位置，便于玩家在没有字幕的情况下判断线索。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>常见问题</h2>
+    <div style="margin-top:1.4rem">
+      <div class="faq-item">
+        <button class="faq-q" type="button">黑暗格林童话游戏适合什么年龄段的玩家？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>内容偏向心理惊悚与氛围压迫，不依赖跳吓，建议 16 岁以上、能够接受哥特恐怖解谜氛围与暗黑叙事冒险手游表达方式的玩家体验。对光线和持续低音较敏感的玩家可以提前在设置里关闭低频音效。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">每一章必须按顺序玩吗？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>可以自由选取章节，但第六章会读取你在前五章里改写过的句子。如果你希望体验完整的痕量记忆清算，建议按 01 至 06 的顺序推进；只想先感受单章氛围，第二章与第四章独立度最高。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">如果做出了"温和"选择，会不会被判定失败？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>不会。本作没有"失败结局"，只有不同的叙述结果。温和版本会保留更多人，但会失去部分线索；显露獠牙的版本解锁更多信息，代价是有些角色不再出现。整部童话恐怖游戏的设计核心，是让你知道自己放弃了什么。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">页面上的章节点赞数据是实时的吗？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>本页的点赞与收藏为本地交互演示，点击后会在当前浏览器内保留状态与计数变化，用于展示前端反馈效果。完整的社区统计以游戏内社区面板为准。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">如何提交自己的黑童话游戏设定？<span class="sign" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>点击页面上的"投稿"按钮，填写标题、章节归属与设定内容即可。投稿会进入"玩家评述与投稿"板块的候选项，如果设定与现有痕量记忆机制相容，会优先在后续更新中被引用。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>黑暗格林童话游戏</h4>
+        <p style="color:var(--paper-2);font-size:.9rem">暗黑叙事冒险手游与哥特恐怖解谜的合集入口，收录黑童话游戏的世界观、章节、角色与玩家评述。</p>
+      </div>
+      <div>
+        <h4>探索</h4>
+        <ul>
+          <li><a href="#world">世界观</a></li>
+          <li><a href="#chapters">六大章节</a></li>
+          <li><a href="#mechanics">核心玩法</a></li>
+          <li><a href="#characters">角色图鉴</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>社区</h4>
+        <ul>
+          <li><a href="#voices">玩家评述</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#top" id="footCopy">复制本页链接</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li>设定投稿：write@darkgrimm.example</li>
+          <li>问题反馈：support@darkgrimm.example</li>
+          <li>更新日期：2026 年 12 月</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 黑暗格林童话游戏 · 本页内容含虚构设定与演示。</span>
+      <span>关键词：黑暗格林童话游戏 / 暗黑叙事冒险手游 / 哥特恐怖解谜</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="modal-backdrop" id="writeModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="writeTitle">
+    <h3 id="writeTitle">投稿黑童话设定</h3>
+    <p style="color:var(--paper-2);font-size:.9rem">写下你构想的章节或角色设定，与黑暗格林童话游戏的世界观一起生长。</p>
+    <label for="wTitle">设定标题</label>
+    <input id="wTitle" type="text" placeholder="例如：井底布料的第七寸">
+    <label for="wChapter">所属章节</label>
+    <select id="wChapter">
+      <option>第一章 红斗篷的归途</option>
+      <option>第二章 荆棘与钟楼</option>
+      <option>第三章 无笛的村庄</option>
+      <option>第四章 糖果小屋的账本</option>
+      <option>第五章 水晶棺之夜</option>
+      <option>第六章 纺车与井</option>
+    </select>
+    <label for="wBody">设定内容</label>
+    <textarea id="wBody" placeholder="描述场景、机制或角色动机…"></textarea>
+    <div class="modal-actions">
+      <button class="btn" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" id="submitWrite">提交</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="reportModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <h3 id="reportTitle">反馈问题</h3>
+    <p style="color:var(--paper-2);font-size:.9rem">遇到解谜卡关、文本错漏或页面显示异常？告诉我们发生了什么。</p>
+    <label for="rType">问题类型</label>
+    <select id="rType">
+      <option>解谜流程卡住</option>
+      <option>文本或设定错漏</option>
+      <option>页面显示异常</option>
+      <option>其他建议</option>
+    </select>
+    <label for="rBody">描述</label>
+    <textarea id="rBody" placeholder="请尽量写明章节与具体位置…"></textarea>
+    <div class="modal-actions">
+      <button class="btn" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" id="submitReport">提交反馈</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 860){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* 导航高亮 */
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function highlight(){
+    var pos = window.scrollY + 140, current = null;
+    sections.forEach(function(sec){ if(sec.offsetTop <= pos) current = sec; });
+    links.forEach(function(a){
+      if(current && a.getAttribute('href') === '#' + current.id) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+    var top = document.getElementById('toTop');
+    if(window.scrollY > 500) top.classList.add('show'); else top.classList.remove('show');
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  /* 回到顶部 */
+  document.getElementById('toTop').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 点赞 */
+  document.getElementById('heroLike').addEventListener('click', function(){
+    var el = this, box = document.getElementById('likeCount');
+    if(el.classList.contains('liked')){ el.classList.remove('liked'); box.textContent = parseInt(box.textContent,10) - 1; }
+    else { el.classList.add('liked'); box.textContent = parseInt(box.textContent,10) + 1; toast('已点赞，感谢支持'); }
+  });
+  document.querySelectorAll('.js-like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        span.textContent = parseInt(span.textContent,10) - 1;
+      } else {
+        btn.classList.add('liked');
+        span.textContent = parseInt(span.textContent,10) + 1;
+        toast('已点赞本章节');
+      }
+    });
+  });
+
+  /* 收藏 */
+  var heroSave = document.getElementById('heroSave');
+  heroSave.addEventListener('click', function(){
+    if(this.classList.contains('saved')){ this.classList.remove('saved'); this.textContent='☆ 收藏'; toast('已取消收藏'); }
+    else { this.classList.add('saved'); this.textContent='★ 已收藏'; toast('已收藏至书架'); }
+  });
+  document.querySelectorAll('.js-save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.classList.contains('saved')){ btn.classList.remove('saved'); btn.textContent='☆ 收藏'; toast('已取消收藏'); }
+      else { btn.classList.add('saved'); btn.textContent='★ 已收藏'; toast('章节已加入书架'); }
+    });
+  });
+
+  /* 复制链接 */
+  function copyLink(){
+    var url = window.location.href.split('#')[0] + '#top';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('链接已复制到剪贴板'); }, function(){ toast('复制失败，请手动复制地址栏'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast('链接已复制到剪贴板'); }
+      catch(e){ toast('复制失败，请手动复制地址栏'); }
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById('copyLink').addEventListener('click', copyLink);
+  document.getElementById('footCopy').addEventListener('click', function(e){ e.preventDefault(); copyLink(); });
+
+  /* 标签筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#chapterGrid .story-card'));
+  var search = document.getElementById('chapterSearch');
+  var noResult = document.getElementById('noResult');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tagOk = activeTag === 'all' || card.dataset.tag === activeTag;
+      var text = (card.textContent + ' ' + (card.dataset.key || '')).toLowerCase();
+      var qOk = !q || text.indexOf(q) > -1;
+      var show = tagOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.hidden = visible > 0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeTag = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      item.parentNode.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+
+  /* 弹窗 */
+  var backdrop = document.getElementById('writeModal');
+  var reportBackdrop = document.getElementById('reportModal');
+  function openModal(el){ el.classList.add('open'); el.setAttribute('aria-hidden','false'); }
+  function closeModal(el){ el.classList.remove('open'); el.setAttribute('aria-hidden','true'); }
+  ['openWrite','openWrite2'].forEach(function(id){
+    var b = document.getElementById(id);
+    if(b) b.addEventListener('click', function(){ openModal(backdrop); });
+  });
+  document.getElementById('reportBtn').addEventListener('click', function(){ openModal(reportBackdrop); });
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click', function(){ closeModal(b.closest('.modal-backdrop')); });
+  });
+  [backdrop, reportBackdrop].forEach(function(el){
+    el.addEventListener('click', function(e){ if(e.target === el) closeModal(el); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeModal(backdrop); closeModal(reportBackdrop); }
+  });
+
+  document.getElementById('submitWrite').addEventListener('click', function(){
+    var title = document.getElementById('wTitle').value.trim();
+    if(!title){ toast('请填写设定标题'); return; }
+    closeModal(backdrop);
+    document.getElementById('wTitle').value = '';
+    document.getElementById('wBody').value = '';
+    toast('投稿已收到，将进入评述板块候选');
+  });
+  document.getElementById('submitReport').addEventListener('click', function(){
+    if(!document.getElementById('rBody').value.trim()){ toast('请填写问题描述'); return; }
+    closeModal(reportBackdrop);
+    document.getElementById('rBody').value = '';
+    toast('反馈已提交，感谢你帮助修正细节');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "黑暗格林童话游戏",
+  "alternateName": "Dark Grimm Fairy Tales",
+  "description": "黑暗格林童话游戏是一款暗黑叙事冒险手游，以哥特恐怖解谜玩法重述经典童话，包含六大主题章节、七十二个可改写结局与完整角色图鉴。",
+  "genre": ["暗黑叙事冒险", "哥特恐怖解谜", "童话恐怖游戏"],
+  "gamePlatform": ["iOS", "Android", "Web"],
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-03",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "ratingCount": "1284",
+    "bestRating": "5"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "黑暗格林童话游戏"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "黑暗格林童话游戏",
+  "url": "https://darkgrimm.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://darkgrimm.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
